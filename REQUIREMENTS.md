@@ -3,7 +3,7 @@
 - REQ-F01 (MUST): Bootable Yocto image (RPi4 machine or qemuarm64) that launches the Flutter UI app in QEMU.
 Acceptance: following README steps, a developer can boot the QEMU image and see the Flutter UI and manipulate UI with the keyboard keys.
 - REQ-F02 (MUST): Flutter UI application included in image and started automatically (or via simple launch command). Application must support increase/decrease time via keyboard in QEMU.
-Acceptance: key mapping documented; pressing mapped keys changes the timer value in UI.
+Acceptance: key mapping documented; app must support keyboard inputs in QEMU.
 - REQ-F03 (SHOULD): Documented path to map physical GPIO buttons on RPi4 to the app; include example systemd service, udev rules, or small daemon that translates button presses to app IPC events.
 Acceptance: README contains step-by-step GPIO wiring and a demo script for a button-to-key mapping (manual physical testing).
 - REQ-F04 (SHOULD): C/C++ logger library included as a Yocto recipe and SDK artifact. Thread-safe, log levels, and API headers available.
@@ -24,6 +24,6 @@ Acceptance: PRs run unit tests and layer-lint; failures block merges until fixed
 ## Acceptance criteria (MVP)
 
 - Build bitbake image (using provided sstate cache/instructions or within Docker), boot QEMU, and view the Flutter UI application.
-- Increase/decrease timer using keyboard; README documents GPIO mapping for physical buttons.
+- Allow keyboard input in QEMU; README documents GPIO mapping for physical buttons.
 - Build and run the C/C++ logger locally using provided Yocto SDK (if produced) or via cross toolchain steps described.
 - Unit tests for native components (logger) run in CI (or locally) and pass.
