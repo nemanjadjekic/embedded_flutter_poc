@@ -17,7 +17,7 @@ Acceptance: PRs run unit tests and layer-lint; failures block merges until fixed
 
 ## Non-functional requirements
 
-- REQ-NF01 (MUST): Provide sstate cache or clear instructions and a small-image configuration to keep build times reasonable for students.
+- REQ-NF01 (MUST): Provide sstate cache or clear instructions and a small-image configuration to keep build times reasonable.
 - REQ-NF02 (SHOULD): Document reproducible build steps and requirements (host OS, disk, RAM, approximate build times).
 - REQ-NF03 (COULD): Provide a conceptual runbook describing how you would host Docker images and Yocto artifacts in production (no immediate hosting required).
 
