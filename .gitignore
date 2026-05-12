@@ -1,0 +1,11 @@
+# Yocto build output - too large for git
+build/
+
+# Yocto layers - cloned separately via setup.sh
+poky/
+meta-openembedded/
+meta-raspberrypi/
+
+# Docker volumes
+downloads/
+sstate-cache/

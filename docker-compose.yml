@@ -1,0 +1,17 @@
+services:
+  yocto-builder:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    user: root
+    volumes:
+      - ./:/workdir
+      - yocto-downloads:/home/yocto/downloads
+      - yocto-sstate:/home/yocto/sstate-cache
+    working_dir: /workdir
+    stdin_open: true
+    tty: true
+
+volumes:
+  yocto-downloads:
+  yocto-sstate:
