@@ -23,6 +23,7 @@ This guide covers setting up the Dockerized build environment on **Windows using
 - Windows 10 (Build 18917+) or Windows 11
 - Virtualization enabled in BIOS
 - Administrator access
+- GitHub account (for cloning the repository)
 
 ---
 
@@ -127,6 +128,20 @@ docker run hello-world
 
 ## Step 6: Clone & Run
 
+### 6.1: Create a GitHub Personal Access Token
+
+> **Important:** GitHub no longer supports password authentication for git operations. You must create a Personal Access Token (PAT).
+
+1. Go to https://github.com/settings/tokens
+2. Click **"Generate new token"** → **"Generate new token (classic)"**
+3. Give it a descriptive name (e.g., "WSL-Embedded-Flutter")
+4. Set expiration (90 days recommended)
+5. Select scopes: Check **`repo`** (for repository access)
+6. Click **"Generate token"** at the bottom
+7. **Copy and save the token securely** — you won't be able to see it again!
+
+### 6.2: Clone the Repository
+
 From your WSL Ubuntu terminal:
 
 1. **Navigate to your WSL home directory:**
@@ -136,13 +151,24 @@ cd ~
 
 > ⚠️ **Important for performance:** Clone in your native WSL filesystem (`~/`), NOT in `/mnt/c/` (Windows drive). This significantly improves build speed.
 
-2. **Clone this repository:**
+2. **Configure git credentials (optional but recommended):**
+
+Store your credentials so you don't have to enter them each time:
 ```bash
-git clone https://github.com/nemanjadjekic/embedded_flutter_poc.git
+git config --global credential.helper store
+```
+
+3. **Clone this repository:**
+```bash
+git clone --branch draft-devops https://github.com/nemanjadjekic/embedded_flutter_poc.git
 cd embedded_flutter_poc/buildImg-RunCont
 ```
 
-3. **Follow the Quick Start section in [README.md](./README.md)**
+When prompted for credentials:
+- **Username:** Your GitHub username
+- **Password:** Paste your Personal Access Token (NOT your GitHub password)
+
+4. **Follow the Quick Start section in [README.md](./README.md)**
 
 ---
 
@@ -161,11 +187,11 @@ Example:
 ```bash
 # ✅ GOOD — Fast
 cd ~
-git clone https://github.com/nemanjadjekic/embedded_flutter_poc.git
+git clone --branch draft-devops https://github.com/nemanjadjekic/embedded_flutter_poc.git
 
 # ❌ AVOID — Slow
 cd /mnt/c/Users/YourName/Desktop
-git clone https://github.com/nemanjadjekic/embedded_flutter_poc.git
+git clone --branch draft-devops https://github.com/nemanjadjekic/embedded_flutter_poc.git
 ```
 
 ### Accessing Files from Windows
@@ -189,6 +215,19 @@ Even though the repo is in WSL, you can still access it from Windows:
 2. Check WSL integration is enabled (Settings → Resources → WSL Integration)
 3. Ensure Ubuntu-22.04 is toggled ON
 4. Close and reopen your WSL terminal
+
+### Git authentication fails during clone
+
+**Problem:** `fatal: Authentication failed` or `permission denied`
+
+**Solution:**
+1. Verify you created a Personal Access Token at https://github.com/settings/tokens
+2. Ensure you used the **token as your password**, not your GitHub password
+3. If credentials are cached incorrectly, clear them:
+```bash
+git credential reject
+```
+4. Try cloning again and enter your PAT when prompted
 
 ### WSL terminal won't start
 
