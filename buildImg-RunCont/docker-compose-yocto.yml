@@ -1,0 +1,23 @@
+services:
+  yocto-dev:
+    image: yocto-buildenv:v1
+    container_name: yocto-dev
+
+    tty: true
+    stdin_open: true
+
+    working_dir: /workdir
+
+    volumes:
+      - ../:/workdir
+      - yocto-downloads:/home/yocto/downloads
+      - yocto-sstate:/home/yocto/sstate-cache
+
+    environment:
+      - TERM=xterm-256color
+
+    command: bash
+
+volumes:
+  yocto-downloads:
+  yocto-sstate:
