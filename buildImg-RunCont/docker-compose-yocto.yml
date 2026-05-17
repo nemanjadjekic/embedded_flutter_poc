@@ -1,6 +1,6 @@
 services:
   yocto-dev:
-    image: yocto-buildenv:v1
+    image: "${DOCKER_IMAGE_NAME:-yocto-buildenv:latest}"
     container_name: yocto-dev
 
     tty: true
