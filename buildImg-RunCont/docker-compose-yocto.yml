@@ -2,7 +2,7 @@ services:
   yocto-dev:
     image: "${DOCKER_IMAGE_NAME:-yocto-buildenv:latest}"
     container_name: yocto-dev
-
+    hostname: "yocto-dev"
     tty: true
     stdin_open: true
 
