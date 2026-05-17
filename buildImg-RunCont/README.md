@@ -1,147 +1,57 @@
-# Dockerized Ubuntu 22.04 Build Environment (Yocto-ready)
+# Using the Yocto Docker build environment
 
-This project provides a reproducible **Ubuntu 22.04** Docker image with common **Yocto/OpenEmbedded host dependencies** preinstalled.
+This directory provides a minimal Docker-based Ubuntu 22.04 environment for Yocto/OpenEmbedded work.
 
 It includes:
-- `Dockerfile` — defines the build environment image
-- `docker-build-run.sh` — builds the image **only if it does not already exist**, then starts an interactive container
+- `yocto-development.Dockerfile` — image definition
+- `bild-yocto-dev-image.sh` — builds the image (skips build if the tag already exists locally)
+- `run-yocto-dev-env.sh` — runs an interactive container via Docker Compose
+- `docker-compose-yocto.yml` — compose config used by the run script
 
-> This repository creates a **Docker image (build environment)**.  
-> It does **not** build a Yocto output image (`.wic`, `.img`, etc.) by itself. You will use this environment later to run Yocto/BitBake.
+## Use case
+Start a reproducible Ubuntu environment with common Yocto host dependencies, mount the repository into the container, and work from an interactive shell.
 
----
+## Prerequisites
 
-## Contents
+### WSL (Windows only)
+- WSL installation: https://learn.microsoft.com/windows/wsl/install
 
-- [Requirements](#requirements)
-- [Quick start](#quick-start)
-- [What the script does](#what-the-script-does)
-- [Useful Docker commands](#useful-docker-commands)
-- [Troubleshooting](#troubleshooting)
+> Performance note: on WSL, clone/work from the native WSL filesystem (e.g. `~/...`), not `/mnt/c/...`.
 
----
+### Docker
+- Docker installation:
+  - Docker Desktop (Windows/macOS): https://docs.docker.com/desktop/
+  - Docker Engine (Linux): https://docs.docker.com/engine/install/
+- Docker + WSL2 (Windows): https://docs.docker.com/desktop/wsl/
 
-## Requirements
+## Build the image
+From `buildImg-RunCont/`:
 
-- Docker Engine installed and running
-
-Verify:
 ```bash
-docker --version
-docker info
+# If needed (e.g. downloaded as zip):
+chmod +x bild-yocto-dev-image.sh run-yocto-dev-env.sh
+
+./bild-yocto-dev-image.sh
 ```
 
----
+## Run the container
+From `buildImg-RunCont/`:
 
-## Quick start
-
-1) Clone/download this repository and ensure these files are present:
-- `Dockerfile`
-- `docker-build-run.sh`
-
-2) Make the script executable:
 ```bash
-chmod +x docker-build-run.sh
+./run-yocto-dev-env.sh
 ```
 
-3) Build (if needed) and run:
+The repository is mounted into the container at `/workdir`.
+
+### Override image tag (optional)
+If you want to run a specific image tag:
+
 ```bash
-./docker-build-run.sh
+DOCKER_IMAGE_NAME="yocto-buildenv:YOUR_TAG" ./run-yocto-dev-env.sh
 ```
 
-You will be dropped into an interactive shell inside the container as the non-root user `yocto`.
-
-To exit:
-```bash
-exit
-```
-
-The container is started with `--rm`, so it is removed automatically on exit.  
-The **Docker image is kept** locally and reused next time.
-
----
-
-## What the script does
-
-`docker-build-run.sh` performs these actions:
-
-1. **Checks whether the Docker image already exists** locally:
-   - If it exists → **skips** the build step
-   - If it does not exist → runs `docker build ...` using the `Dockerfile`
-
-2. Runs the container interactively using the image:
-   - starts `/bin/bash` (defined by `CMD` in the Dockerfile)
-   - uses a fixed container name (default: `yocto-buildenv`)
-   - removes the container on exit (`--rm`)
-
-### Configuration
-
-You can edit these variables at the top of `docker-build-run.sh`:
-
-- `IMAGE_NAME` (default: `yocto-buildenv:ubuntu-22.04`)
-- `CONTAINER_NAME` (default: `yocto-buildenv`)
-
----
-
-## Useful Docker commands
-
-List images:
-```bash
-docker images
-```
-
-Run the image manually (without the script):
-```bash
-docker run --rm -it --name yocto-buildenv yocto-buildenv:ubuntu-22.04
-```
-
-List running containers:
-```bash
-docker ps
-```
-
-List all containers (including stopped ones):
-```bash
-docker ps -a
-```
-
-Remove the image:
-```bash
-docker rmi yocto-buildenv:ubuntu-22.04
-```
-
-If Docker says the image is in use, remove containers that reference it:
-```bash
-docker rm -f yocto-buildenv
-```
-
-Then retry:
-```bash
-docker rmi yocto-buildenv:ubuntu-22.04
-```
-
----
-
-## Troubleshooting
-
-### `permission denied` / cannot connect to the Docker daemon
-- Ensure Docker is running.
-- On Linux, ensure your user is allowed to run Docker (often by being in the `docker` group), or run with `sudo`.
-
-### Container disappears after exit
-This is expected. The container is started with `--rm` and is removed automatically when you exit the shell.  
-The **image remains** and can be reused.
-
-### Network issues (Yocto needs downloads later)
-If you later use this container for Yocto builds, it must be able to reach the internet (DNS + HTTPS). Test inside the container:
-```bash
-ping -c 1 github.com
-git --version
-python3 --version
-```
-
----
-
-## License
-
-Add a license file if you plan to publish this publicly (e.g., MIT, Apache-2.0).
+## Notes
+- The container is started as an interactive shell.
+- Two named volumes are used to persist Yocto cache directories across runs:
+  - `/home/yocto/downloads`
+  - `/home/yocto/sstate-cache`
