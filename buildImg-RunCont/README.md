@@ -41,6 +41,9 @@ From `buildImg-RunCont/`:
 ./run-yocto-dev-env.sh
 ```
 
+The build script applies **two tags** to the same built image content (Date and Git SHA).
+By default, the run script uses the **git SHA** tag for reproducibility.
+
 The repository is mounted into the container at `/workdir`.
 
 ### Override image tag (optional)
