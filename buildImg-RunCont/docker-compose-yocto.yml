@@ -1,11 +1,10 @@
 services:
   yocto-dev:
     image: "${DOCKER_IMAGE_NAME:-yocto-buildenv:latest}"
-    container_name: yocto-dev
+    network_mode: bridge
     hostname: "yocto-dev"
-    tty: true
-    stdin_open: true
-
+    extra_hosts:
+      - "yocto-dev:127.0.0.1"
     working_dir: /workdir
 
     privileged: true
