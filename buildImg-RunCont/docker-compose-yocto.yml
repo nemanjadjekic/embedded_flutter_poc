@@ -5,16 +5,15 @@ services:
     hostname: "yocto-dev"
     extra_hosts:
       - "yocto-dev:127.0.0.1"
-    working_dir: /workdir
 
     privileged: true
     devices:
       - /dev/net/tun
 
     volumes:
-      - ../:/workdir
-      - yocto-downloads:/home/yocto/downloads
-      - yocto-sstate:/home/yocto/sstate-cache
+      - "${PWD}:${PWD}"
+
+    working_dir: "${PWD}"
 
     environment:
       - TERM=xterm-256color
@@ -22,5 +21,4 @@ services:
     command: bash
 
 volumes:
-  yocto-downloads:
-  yocto-sstate:
+  cache:
