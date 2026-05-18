@@ -21,4 +21,4 @@ services:
     command: bash
 
 volumes:
-  cache:
+  ccache:
