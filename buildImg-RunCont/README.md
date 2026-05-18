@@ -4,7 +4,7 @@ This directory provides a minimal Docker-based Ubuntu 22.04 environment for Yoct
 
 It includes:
 - `yocto-development.Dockerfile` — image definition
-- `bild-yocto-dev-image.sh` — builds the image (skips build if the tag already exists locally)
+- `build-yocto-dev-image.sh` — builds the image (skips build if the tag already exists locally)
 - `run-yocto-dev-env.sh` — runs an interactive container via Docker Compose
 - `docker-compose-yocto.yml` — compose config used by the run script
 
@@ -29,9 +29,9 @@ From `buildImg-RunCont/`:
 
 ```bash
 # If needed (e.g. downloaded as zip):
-chmod +x bild-yocto-dev-image.sh run-yocto-dev-env.sh
+chmod +x build-yocto-dev-image.sh run-yocto-dev-env.sh
 
-./bild-yocto-dev-image.sh
+./build-yocto-dev-image.sh
 ```
 
 ## Run the container
