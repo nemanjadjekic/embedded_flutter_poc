@@ -3,7 +3,7 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install common Yocto/OpenEmbedded host dependencies (good baseline)
-RUN     apt-get update -y && \
+RUN apt-get update -y && \
         apt-get install -qqy --no-install-recommends \
         build-essential \
         chrpath \
