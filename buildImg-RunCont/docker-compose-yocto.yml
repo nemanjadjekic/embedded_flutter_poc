@@ -8,6 +8,10 @@ services:
 
     working_dir: /workdir
 
+    privileged: true
+    devices:
+      - /dev/net/tun
+
     volumes:
       - ../:/workdir
       - yocto-downloads:/home/yocto/downloads
