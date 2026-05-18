@@ -20,11 +20,7 @@ class TimerApp extends StatelessWidget {
   }
 }
 
-enum SelectedField {
-  hours,
-  minutes,
-  seconds,
-}
+enum SelectedField { hours, minutes, seconds }
 
 class TimerScreen extends StatefulWidget {
   const TimerScreen({super.key});
@@ -39,6 +35,7 @@ class _TimerScreenState extends State<TimerScreen> {
   static const int defaultSeconds = 0;
 
   Timer? _timer;
+  Timer? _holdTimer;
 
   int _hours = defaultHours;
   int _minutes = defaultMinutes;
@@ -173,6 +170,24 @@ class _TimerScreenState extends State<TimerScreen> {
     });
   }
 
+  void _startHoldAction(VoidCallback action) {
+    if (_running) {
+      return;
+    }
+
+    action();
+
+    _holdTimer?.cancel();
+    _holdTimer = Timer.periodic(const Duration(milliseconds: 150), (_) {
+      action();
+    });
+  }
+
+  void _stopHoldAction() {
+    _holdTimer?.cancel();
+    _holdTimer = null;
+  }
+
   String _twoDigits(int value) {
     return value.toString().padLeft(2, '0');
   }
@@ -180,6 +195,7 @@ class _TimerScreenState extends State<TimerScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _holdTimer?.cancel();
     super.dispose();
   }
 
@@ -194,10 +210,7 @@ class _TimerScreenState extends State<TimerScreen> {
             children: [
               const Text(
                 'Embedded Flutter Timer',
-                style: TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 32),
               Row(
@@ -253,22 +266,27 @@ class _TimerScreenState extends State<TimerScreen> {
                     onPressed: _selectNextField,
                     child: const Text('Right →'),
                   ),
-                  ElevatedButton(
-                    onPressed: _increaseSelectedField,
-                    child: const Text('↑ Up'),
+                  _HoldButton(
+                    label: '↑ Up',
+                    onTap: _increaseSelectedField,
+                    onHoldStart: () => _startHoldAction(_increaseSelectedField),
+                    onHoldEnd: _stopHoldAction,
                   ),
-                  ElevatedButton(
-                    onPressed: _decreaseSelectedField,
-                    child: const Text('↓ Down'),
+                  _HoldButton(
+                    label: '↓ Down',
+                    onTap: _decreaseSelectedField,
+                    onHoldStart: () => _startHoldAction(_decreaseSelectedField),
+                    onHoldEnd: _stopHoldAction,
                   ),
                 ],
               ),
               const SizedBox(height: 32),
               const Text(
                 'Start/Pause → starts or pauses the timer\n'
-                    'Reset → returns timer to 00:10:00\n'
-                    'Left/Right → selects hours, minutes or seconds\n'
-                    'Up/Down → changes selected value',
+                'Reset → returns timer to 00:10:00\n'
+                'Left/Right → selects hours, minutes or seconds\n'
+                'Up/Down → changes selected value\n'
+                'Hold Up/Down → changes value continuously',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20),
               ),
@@ -276,6 +294,35 @@ class _TimerScreenState extends State<TimerScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _HoldButton extends StatelessWidget {
+  const _HoldButton({
+    required this.label,
+    required this.onTap,
+    required this.onHoldStart,
+    required this.onHoldEnd,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final VoidCallback onHoldStart;
+  final VoidCallback onHoldEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      onLongPressStart: (_) {
+        onHoldStart();
+      },
+      onLongPressEnd: (_) {
+        onHoldEnd();
+      },
+      onLongPressCancel: onHoldEnd,
+      child: ElevatedButton(onPressed: null, child: Text(label)),
     );
   }
 }
@@ -306,20 +353,11 @@ class _TimeBox extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 16,
-              letterSpacing: 1.5,
-            ),
-          ),
+          Text(label, style: const TextStyle(fontSize: 16, letterSpacing: 1.5)),
           const SizedBox(height: 12),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 72,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold),
           ),
         ],
       ),
@@ -336,10 +374,7 @@ class _Colon extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 14),
       child: Text(
         ':',
-        style: TextStyle(
-          fontSize: 72,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(fontSize: 72, fontWeight: FontWeight.bold),
       ),
     );
   }
