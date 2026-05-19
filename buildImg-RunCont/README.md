@@ -50,11 +50,22 @@ The repository is mounted into the container at `/workdir`.
 If you want to run a specific image tag:
 
 ```bash
-DOCKER_IMAGE_NAME="yocto-buildenv:YOUR_TAG" ./run-yocto-dev-env.sh
+DOCKER_IMAGE_NAME="yocto-buildenv:IMAGE_TAG" ./run-yocto-dev-env.sh
 ```
 
 ## Notes
 - The container is started as an interactive shell.
-- Two named volumes are used to persist Yocto cache directories across runs:
-  - `/home/yocto/downloads`
-  - `/home/yocto/sstate-cache`
+- The container runs under the `teampoc` user.
+- Host development files are bind-mounted directly into the container.
+
+### Working directory
+- The container starts in:
+  - `${PWD}` (same directory as the project on the host)
+
+### Bind mounts
+- `${HOME}/.gitconfig` → `/home/teampoc/.gitconfig`
+- `${HOME}/.git-credentials` → `/home/teampoc/.git-credentials`
+- `${HOME}/.ssh` → `/home/teampoc/.ssh`
+- `${PWD}` → `${PWD}` (project directory mounted into same path inside container)
+- `${SSH_AUTH_SOCK:-/dev/null}` → `/ssh-agent`
+  - Enables SSH authentication forwarding when an SSH agent is available on the host.

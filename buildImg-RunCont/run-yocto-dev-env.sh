@@ -10,9 +10,7 @@ readonly SCRIPT_DIR
 readonly DOCKER_COMPOSE_PATH="${SCRIPT_DIR}/docker-compose-yocto.yml"
 readonly SERVICE_NAME="yocto-dev"
 
-# Default image tag: short git SHA (precise/reproducible).
-GIT_SHA="$(git -C "${SCRIPT_DIR}/.." rev-parse --short HEAD 2>/dev/null || echo "nogit")"
-: "${DOCKER_IMAGE_NAME:=yocto-buildenv:${GIT_SHA}}"
+export DOCKER_IMAGE_NAME="yocto-buildenv:latest"
 
 echo "[INFO] Starting Yocto environment with image: ${DOCKER_IMAGE_NAME}"
 

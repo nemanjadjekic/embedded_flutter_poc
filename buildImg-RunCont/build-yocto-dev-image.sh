@@ -27,11 +27,16 @@ if docker image inspect "${IMAGE_TAG_SHA}" >/dev/null 2>&1; then
   exit 0
 fi
 
+DOCKER_TAGS=(
+  -t "${IMAGE_TAG_DATE}"
+  -t "${IMAGE_TAG_SHA}"
+  -t "${IMAGE_REPO}:latest"
+)
+
 echo "[INFO] Building image..."
 docker build \
   -f "${SCRIPT_DIR}/yocto-development.Dockerfile" \
-  -t "${IMAGE_TAG_DATE}" \
-  -t "${IMAGE_TAG_SHA}" \
+  "${DOCKER_TAGS[@]}" \
   "${SCRIPT_DIR}"
 
 echo "[INFO] Build finished."

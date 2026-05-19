@@ -39,9 +39,12 @@ RUN locale-gen en_US.UTF-8
 ENV LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
 
-# Create a non-root user for builds
-RUN useradd -m -s /bin/bash yocto
+RUN groupadd teampoc && \
+    useradd -m -g teampoc -s /bin/bash teampoc
 
-USER yocto
+RUN apt-get update && apt-get install -y sudo && \
+    echo "teampoc ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+
+USER teampoc
 
 CMD ["/bin/bash"]
