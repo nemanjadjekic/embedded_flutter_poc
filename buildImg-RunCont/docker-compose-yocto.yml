@@ -1,40 +1,38 @@
 services:
   yocto-dev:
+    # added build
+    build:
+        context: .
+        dockerfile: yocto-development.Dockerfile
     image: "${DOCKER_IMAGE_NAME}"
     network_mode: bridge
     hostname: "yocto-dev"
     extra_hosts:
       - "yocto-dev:127.0.0.1"
-
     privileged: true
-
     environment: 
       - SSH_AUTH_SOCK=/ssh-agent
       - PARALLEL_MAKE=-j4
+      # If this env is set to a non-empty string mirror-synchronization 
+      # in yocto-repos will use smbclient instead of mount+rsync.
       - USE_SMBCLIENT=${WSL_DISTRO_NAME}
-
     cap_drop:
       - NET_ADMIN
       - SYS_ADMIN
       - DAC_READ_SEARCH
-
     user: 'teampoc:teampoc'
-
     group_add:
       - 'sudo'
     devices:
       - /dev/net/tun
-
     volumes:
       - "${HOME}/.gitconfig:/home/teampoc/.gitconfig"
       - "${HOME}/.git-credentials:/home/teampoc/.git-credentials"
       - "${HOME}/.ssh:/home/teampoc/.ssh"
-      - ${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent
+      - "${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent"
       - "ccache:/home/teampoc/.ccache"
       - "${PWD}:${PWD}"
-
     working_dir: "${PWD}"
-
     command: bash
 
 volumes:

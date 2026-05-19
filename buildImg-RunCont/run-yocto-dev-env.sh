@@ -1,23 +1,18 @@
 #!/usr/bin/env bash
-# ------------------
-# Runs Yocto development environment
-# ------------------
+# # ------------------
+# # Runs Yocto development environment
+# # ------------------
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
-readonly SCRIPT_DIR
 
-readonly DOCKER_COMPOSE_PATH="${SCRIPT_DIR}/docker-compose-yocto.yml"
-readonly SERVICE_NAME="yocto-dev"
+DOCKER_COMPOSE_PATH="${SCRIPT_DIR}/docker-compose-yocto.yml"
+SERVICE_NAME="yocto-dev"
 
-export DOCKER_IMAGE_NAME="yocto-buildenv:latest"
+export DOCKER_IMAGE_NAME="yocto-buildenv-image"
 
-echo "[INFO] Starting Yocto environment with image: ${DOCKER_IMAGE_NAME}"
+echo "[INFO] Running container from image: ${DOCKER_IMAGE_NAME}:latest"
 
-if ! docker image inspect "${DOCKER_IMAGE_NAME}" >/dev/null 2>&1; then
-  echo "[WARN] Image not found locally: ${DOCKER_IMAGE_NAME}"
-  echo "[WARN] Run: ./build-yocto-dev-image.sh"
-fi
-
-export DOCKER_IMAGE_NAME
-docker compose -f "${DOCKER_COMPOSE_PATH}" run --rm "${SERVICE_NAME}"
+docker compose \
+  -f "${DOCKER_COMPOSE_PATH}" \
+  run --rm "${SERVICE_NAME}"
