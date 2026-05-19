@@ -22,7 +22,7 @@ Start a reproducible Ubuntu environment with common Yocto host dependencies, mou
 - Docker installation:
   - Docker Desktop (Windows/macOS): https://docs.docker.com/desktop/
   - Docker Engine (Linux): https://docs.docker.com/engine/install/
-- Docker + WSL2 (Windows): https://docs.docker.com/desktop/wsl/
+  - Docker + WSL2 (Windows): https://docs.docker.com/desktop/wsl/
 
 ## Build the image
 From `buildImg-RunCont/`:
