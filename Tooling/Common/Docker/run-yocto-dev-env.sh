@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# # ------------------
-# # Runs Yocto development environment
-# # ------------------
+# ---------------------------------------
+# Runs Yocto development environment
+# ---------------------------------------
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
