@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+
+# Yocto (common local dirs)
+downloads/
+sstate-cache/
+tmp/
+
+# Docker local overrides
+docker-compose.override.yml
