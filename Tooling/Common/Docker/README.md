@@ -9,7 +9,7 @@ It includes:
 - `docker-compose-yocto.yml` — configuration file for docker builder
 
 ## Use case
-Start a reproducible Ubuntu environment with common Yocto host dependencies, mount the repository into the container, and work from an interactive shell.
+Create a reproducible build environment for Yocto projects with preconfigured settings and interactive shell.
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ Start a reproducible Ubuntu environment with common Yocto host dependencies, mou
   - Docker + WSL2 (Windows): https://docs.docker.com/desktop/wsl/
 
 ## Build the image
-From `buildImg-RunCont/`:
+From `Tooling/Common/Docker/`:
 
 ```bash
 # If needed (e.g. downloaded as zip):
@@ -35,16 +35,14 @@ chmod +x build-yocto-dev-image.sh run-yocto-dev-env.sh
 ```
 
 ## Run the container
-From `buildImg-RunCont/`:
+From `Tooling/Common/Docker`:
 
 ```bash
 ./run-yocto-dev-env.sh
 ```
 
-The build script applies **two tags** to the same built image content (Date and Git SHA).
-By default, the run script uses the **git SHA** tag for reproducibility.
-
-The repository is mounted into the container at `/workdir`.
+The build script applies **three tags** to the same built image content (GIT_SHA, DATE, latest).
+By default, the run script uses the **latest** tag for reproducibility.
 
 ### Override image tag (optional)
 If you want to run a specific image tag:
