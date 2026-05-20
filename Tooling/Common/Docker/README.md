@@ -6,7 +6,7 @@ It includes:
 - `yocto-development.Dockerfile` — image definition
 - `build-yocto-dev-image.sh` — builds the image (skips build if the tag already exists locally)
 - `run-yocto-dev-env.sh` — runs an interactive container via Docker Compose
-- `docker-compose-yocto.yml` — compose config used by the run script
+- `docker-compose-yocto.yml` — configuration file for docker builder
 
 ## Use case
 Start a reproducible Ubuntu environment with common Yocto host dependencies, mount the repository into the container, and work from an interactive shell.
