@@ -22,3 +22,4 @@ source "$REPO_ROOT/sources/poky/oe-init-build-env" "$BUILD_DIR"
 
 echo "[init] Yocto environment ready."
 echo "[init] Now run: bitbake <image-recipe>"
+
