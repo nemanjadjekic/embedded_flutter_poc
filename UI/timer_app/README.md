@@ -16,17 +16,56 @@ The timer application includes:
 - Reset functionality
 - Selection between hours, minutes, and seconds fields
 - Increment and decrement controls
+- Cyclic value transitions
 - Long press support for continuous value changes
 
 ## Application Structure
 
 The project contains:
-- `main.dart` for application startup
-- `timer_app.dart` for application configuration
-- `timer_screen.dart` for timer logic and state management
-- Separate reusable widgets for controls, timer display, instructions, and buttons
-- Custom application theme configuration
-- `TimerActions` interface for separating UI controls from timer logic
+
+- `main.dart` - application startup
+- `timer_app.dart` - application configuration
+- `timer_screen.dart` - timer logic and state management
+- `timer_value.dart` - timer value calculations and cyclic behavior
+- `selected_field.dart` and `timer_actions.dart` - models and interfaces
+- Reusable widgets for:
+  - timer display
+  - controls
+  - hold button
+  - instructions
+- `app_theme.dart` - application theme configuration
+
+## Testing
+
+### Unit Tests
+
+Unit tests validate:
+
+- Default timer value
+- Countdown logic
+- Total seconds calculation
+- Cyclic hour/minute/second behavior
+
+Run unit tests using:
+
+```bash
+flutter test test/timer_value_test.dart
+```
+
+### Integration Tests
+
+Integration tests validate:
+
+- Initial application state
+- Start/Pause/Reset functionality
+- Timer countdown behavior
+- Time field selection and cyclic transitions
+
+Run integration tests using:
+
+```bash
+flutter test integration_test -d linux
+```
 
 ## Technologies Used
 
@@ -42,3 +81,10 @@ Run the application on the Linux desktop target using:
 
 ```bash
 flutter run -d linux
+```
+
+Build the Linux application using:
+
+```bash
+flutter build linux
+```
