@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../models/selected_field.dart';
 import '../models/timer_actions.dart';
+import '../models/timer_value.dart';
 import '../widgets/timer_controls.dart';
 import '../widgets/timer_display.dart';
 import '../widgets/timer_instructions.dart';
@@ -16,29 +17,13 @@ class TimerScreen extends StatefulWidget {
 }
 
 class _TimerScreenState extends State<TimerScreen> implements TimerActions {
-  static const int defaultHours = 0;
-  static const int defaultMinutes = 10;
-  static const int defaultSeconds = 0;
-
   Timer? _timer;
   Timer? _holdTimer;
 
-  int _hours = defaultHours;
-  int _minutes = defaultMinutes;
-  int _seconds = defaultSeconds;
+  TimerValue _time = TimerValue.defaultValue();
 
   bool _running = false;
   SelectedField _selectedField = SelectedField.minutes;
-
-  int get _totalSeconds {
-    return (_hours * 3600) + (_minutes * 60) + _seconds;
-  }
-
-  void _setFromTotalSeconds(int totalSeconds) {
-    _hours = totalSeconds ~/ 3600;
-    _minutes = (totalSeconds % 3600) ~/ 60;
-    _seconds = totalSeconds % 60;
-  }
 
   @override
   void toggleTimer() {
@@ -53,19 +38,17 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
       return;
     }
 
-    if (_totalSeconds == 0) {
+    if (_time.isZero) {
       return;
     }
 
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_totalSeconds <= 1) {
+      if (_time.totalSeconds <= 1) {
         _timer?.cancel();
         _timer = null;
 
         setState(() {
-          _hours = 0;
-          _minutes = 0;
-          _seconds = 0;
+          _time = TimerValue.zero();
           _running = false;
         });
 
@@ -73,7 +56,7 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
       }
 
       setState(() {
-        _setFromTotalSeconds(_totalSeconds - 1);
+        _time = _time.tickDown();
       });
     });
 
@@ -88,9 +71,7 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
     _timer = null;
 
     setState(() {
-      _hours = defaultHours;
-      _minutes = defaultMinutes;
-      _seconds = defaultSeconds;
+      _time = TimerValue.defaultValue();
       _running = false;
       _selectedField = SelectedField.minutes;
     });
@@ -137,13 +118,7 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
     }
 
     setState(() {
-      if (_selectedField == SelectedField.hours) {
-        _hours = (_hours + 1) % 24;
-      } else if (_selectedField == SelectedField.minutes) {
-        _minutes = (_minutes + 1) % 60;
-      } else {
-        _seconds = (_seconds + 1) % 60;
-      }
+      _time = _time.increase(_selectedField);
     });
   }
 
@@ -154,13 +129,7 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
     }
 
     setState(() {
-      if (_selectedField == SelectedField.hours) {
-        _hours = _hours == 0 ? 23 : _hours - 1;
-      } else if (_selectedField == SelectedField.minutes) {
-        _minutes = _minutes == 0 ? 59 : _minutes - 1;
-      } else {
-        _seconds = _seconds == 0 ? 59 : _seconds - 1;
-      }
+      _time = _time.decrease(_selectedField);
     });
   }
 
@@ -215,9 +184,9 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
               ),
               const SizedBox(height: 32),
               TimerDisplay(
-                hours: _hours,
-                minutes: _minutes,
-                seconds: _seconds,
+                hours: _time.hours,
+                minutes: _time.minutes,
+                seconds: _time.seconds,
                 selectedField: _selectedField,
               ),
               const SizedBox(height: 32),
