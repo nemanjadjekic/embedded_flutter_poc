@@ -21,6 +21,7 @@ RUN apt-get update -y && \
         locales \
         lz4 \
         mesa-common-dev \
+        openssh-server \
         python3 \
         python3-git \
         python3-jinja2 \
@@ -29,6 +30,7 @@ RUN apt-get update -y && \
         socat \
         texinfo \
         unzip \
+        vim \
         wget \
         xterm \
         xz-utils \
