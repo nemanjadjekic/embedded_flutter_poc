@@ -171,36 +171,31 @@ class _TimerScreenState extends State<TimerScreen> implements TimerActions {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 32,
             children: [
-              const Text(
-                'Embedded Flutter Timer',
-                style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 32),
+              Text('Embedded Flutter Timer', style: textTheme.headlineLarge),
               TimerDisplay(
                 hours: _time.hours,
                 minutes: _time.minutes,
                 seconds: _time.seconds,
                 selectedField: _selectedField,
               ),
-              const SizedBox(height: 32),
               Text(
                 _running ? 'RUNNING' : 'PAUSED',
-                style: TextStyle(
-                  fontSize: 28,
-                  color: _running ? Colors.green : Colors.orange,
-                  fontWeight: FontWeight.bold,
+                style: textTheme.headlineMedium?.copyWith(
+                  color: _running ? colorScheme.primary : colorScheme.secondary,
                 ),
               ),
-              const SizedBox(height: 32),
               TimerControls(running: _running, actions: this),
-              const SizedBox(height: 32),
               const TimerInstructions(),
             ],
           ),

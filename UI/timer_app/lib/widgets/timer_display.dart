@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../models/selected_field.dart';
 import 'time_box.dart';
-import 'timer_colon.dart';
 
 class TimerDisplay extends StatelessWidget {
   const TimerDisplay({
@@ -24,6 +23,8 @@ class TimerDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -32,13 +33,19 @@ class TimerDisplay extends StatelessWidget {
           value: _twoDigits(hours),
           selected: selectedField == SelectedField.hours,
         ),
-        const TimerColon(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Text(':', style: textTheme.displayLarge),
+        ),
         TimeBox(
           label: 'MINUTES',
           value: _twoDigits(minutes),
           selected: selectedField == SelectedField.minutes,
         ),
-        const TimerColon(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Text(':', style: textTheme.displayLarge),
+        ),
         TimeBox(
           label: 'SECONDS',
           value: _twoDigits(seconds),

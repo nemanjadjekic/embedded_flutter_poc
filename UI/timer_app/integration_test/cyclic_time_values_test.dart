@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -13,13 +12,10 @@ void main() {
     await tester.pumpWidget(const TimerApp());
     await tester.pumpAndSettle();
 
-    final rightButton = find.byKey(const ValueKey('rightButton'));
-
-    final leftButton = find.byKey(const ValueKey('leftButton'));
-
-    final upButton = find.byKey(const ValueKey('upButton'));
-
-    final downButton = find.byKey(const ValueKey('downButton'));
+    final rightButton = find.text('Right →');
+    final leftButton = find.text('← Left');
+    final upButton = find.text('↑ Up');
+    final downButton = find.text('↓ Down');
 
     await tester.tap(upButton);
     await tester.pumpAndSettle();

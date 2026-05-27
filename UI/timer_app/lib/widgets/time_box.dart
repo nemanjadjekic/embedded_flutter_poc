@@ -14,25 +14,27 @@ class TimeBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Container(
       width: 170,
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
       decoration: BoxDecoration(
-        color: selected ? Colors.blueGrey : Colors.black26,
+        color: selected
+            ? colorScheme.primaryContainer
+            : colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: selected ? Colors.lightBlueAccent : Colors.white24,
+          color: selected ? colorScheme.primary : colorScheme.outline,
           width: selected ? 3 : 1,
         ),
       ),
       child: Column(
+        spacing: 12,
         children: [
-          Text(label, style: const TextStyle(fontSize: 16, letterSpacing: 1.5)),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold),
-          ),
+          Text(label, style: textTheme.titleMedium),
+          Text(value, style: textTheme.displayLarge),
         ],
       ),
     );

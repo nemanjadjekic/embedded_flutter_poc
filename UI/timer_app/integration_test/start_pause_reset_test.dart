@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -11,11 +10,10 @@ void main() {
     await tester.pumpWidget(const TimerApp());
     await tester.pumpAndSettle();
 
-    final startPauseButton = find.byKey(const ValueKey('startPauseButton'));
+    final startButton = find.text('Start');
+    final resetButton = find.text('Reset');
 
-    final resetButton = find.byKey(const ValueKey('resetButton'));
-
-    await tester.tap(startPauseButton);
+    await tester.tap(startButton);
     await tester.pump();
 
     expect(find.text('RUNNING'), findsOneWidget);
@@ -26,7 +24,7 @@ void main() {
     expect(find.text('09'), findsOneWidget);
     expect(find.text('58'), findsOneWidget);
 
-    await tester.tap(startPauseButton);
+    await tester.tap(find.text('Pause'));
     await tester.pump();
 
     expect(find.text('PAUSED'), findsOneWidget);

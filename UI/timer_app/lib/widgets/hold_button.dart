@@ -33,9 +33,8 @@ class HoldButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: TextStyle(
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
             color: Theme.of(context).colorScheme.onPrimary,
-            fontSize: 18,
           ),
         ),
       ),
