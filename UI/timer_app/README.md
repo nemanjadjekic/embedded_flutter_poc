@@ -30,10 +30,10 @@ The project contains:
 - `selected_field.dart` and `timer_actions.dart` - models and interfaces
 - Reusable widgets for:
   - timer display
-  - controls
+  - timer controls
   - hold button
   - instructions
-- `app_theme.dart` - application theme configuration
+- `app_theme.dart` - custom theme, text styles, colors, and button styling
 
 ## Testing
 
