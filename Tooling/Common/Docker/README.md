@@ -24,6 +24,22 @@ Create a reproducible build environment for Yocto projects with preconfigured se
   - Docker Engine (Linux): https://docs.docker.com/engine/install/
   - Docker + WSL2 (Windows): https://docs.docker.com/desktop/wsl/
 
+### Linux setup (Docker group + repo permissions)
+
+On Linux, make sure your user can run Docker without `sudo`:
+
+```bash
+sudo usermod -aG docker $USER
+# then log out and log back in (or reboot) for the group change to take effect
+```
+
+Ensure your user owns the workspace directory:
+
+```bash
+# replace <PATH_TO_REPO> with the actual path
+sudo chown -R 1000:1000 <PATH_TO_REPO>
+```
+
 ## Build the image
 From `Tooling/Common/Docker/`:
 
@@ -43,13 +59,6 @@ From `Tooling/Common/Docker`:
 
 The build script applies **three tags** to the same built image content (GIT_SHA, DATE, latest).
 By default, the run script uses the **latest** tag for reproducibility.
-
-### Override image tag (optional)
-If you want to run a specific image tag:
-
-```bash
-DOCKER_IMAGE_NAME="yocto-buildenv:IMAGE_TAG" ./run-yocto-dev-env.sh
-```
 
 ## Notes
 - The container is started as an interactive shell.
