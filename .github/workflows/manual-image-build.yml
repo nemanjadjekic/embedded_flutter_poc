@@ -1,0 +1,32 @@
+name: Manual Yocto Image Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  manual-image-build:
+    name: Manual Yocto image build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Yocto development Docker image
+        run: |
+          docker build \
+            -f Tooling/Common/Docker/yocto-development.Dockerfile \
+            -t yocto-buildenv-image:ci .
+
+      - name: Run manual image build
+        run: |
+          docker run --rm \
+            -v "$PWD:/workspace" \
+            -w /workspace \
+            yocto-buildenv-image:ci \
+            bash -lc "
+              source init-build-env &&
+              bitbake core-image-weston
+            "
