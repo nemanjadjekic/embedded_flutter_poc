@@ -1,0 +1,27 @@
+# Flutter build
+
+cd UI/timer_app
+
+flutter build linux --release
+
+if build fails clean cache
+
+flutter clean
+flutter pub cache repair
+flutter precache
+
+# Yocto build
+source env.sh
+bitbake flutter-demo-image
+
+# Run in QEMU
+qemu-system-aarch64 \
+    -machine virt \
+    -cpu cortex-a57 \
+    -m 2048 \
+    -kernel Image \
+    -append "root=/dev/vda rw console=ttyAMA0" \
+    -drive file=flutter-demo-image-qemuarm64.rootfs.ext4,if=virtio,format=raw \
+    -device virtio-gpu-pci \
+    -display gtk, gl=on \
+    -serial mon:stdio
