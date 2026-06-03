@@ -8,6 +8,7 @@ IMAGE_INSTALL += " \
     packagegroup-core-boot \
     weston \
     weston-init \
+    wayland-utils \
     gtk+3 \
     atk \
     pango \

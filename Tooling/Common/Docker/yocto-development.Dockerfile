@@ -10,6 +10,7 @@ RUN apt-get update -y && \
         bzip2 \
         ca-certificates \
         chrpath \
+        clang \
         cmake \
         cpio \
         curl \
@@ -21,6 +22,7 @@ RUN apt-get update -y && \
         git \
         iputils-ping \
         libegl1-mesa \
+        libgtk-3-dev \
         libelf-dev \
         liblz4-tool \
         libsdl1.2-dev \
