@@ -27,7 +27,7 @@ cat > conf/local.conf <<EOF
 #
 # Machine
 #
-MACHINE = "qemuarm64"
+MACHINE = "qemux86-64"
 
 #
 # Packaging
@@ -60,7 +60,7 @@ EXTRA_IMAGE_FEATURES += "ssh-server-openssh"
 #
 # Flutter application bundle
 #
-FLUTTER_BUNDLE_DIR = "\${TOPDIR}/../UI/timer_app/build/linux/arm64/release/bundle"
+FLUTTER_BUNDLE_DIR = "\${TOPDIR}/../UI/timer_app/build/linux/x64/release/bundle"
 
 #
 # QEMU graphics

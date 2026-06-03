@@ -27,3 +27,13 @@ IMAGE_FEATURES += " \
 EXTRA_USERS_PARAMS = " \
     usermod -P '' root; \
 "
+
+ROOTFS_POSTPROCESS_COMMAND += "create_ld_linux_link;"
+
+create_ld_linux_link() {
+    if [ "${MACHINE}" = "qemux86-64" ]; then
+        mkdir -p ${IMAGE_ROOTFS}/lib64
+        ln -sf /usr/lib/ld-linux-x86-64.so.2 \
+            ${IMAGE_ROOTFS}/lib64/ld-linux-x86-64.so.2
+    fi
+}

@@ -7,7 +7,7 @@ SRC_URI = "file://timer-app.service"
 
 S = "${WORKDIR}"
 
-FLUTTER_BUNDLE_DIR ?= "${TOPDIR}/../UI/timer_app/build/linux/arm64/release/bundle"
+FLUTTER_BUNDLE_DIR ?= "${TOPDIR}/../UI/timer_app/build/linux/x64/release/bundle"
 
 SYSTEMD_SERVICE:${PN} = "timer-app.service"
 SYSTEMD_AUTO_ENABLE = "enable"
