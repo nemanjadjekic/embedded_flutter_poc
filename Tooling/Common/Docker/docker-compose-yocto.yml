@@ -12,7 +12,7 @@ services:
     privileged: true
     environment: 
       - SSH_AUTH_SOCK=/ssh-agent
-      - PARALLEL_MAKE=-j4
+      - PARALLEL_MAKE=-j8
       # If this env is set to a non-empty string mirror-synchronization 
       # in yocto-repos will use smbclient instead of mount+rsync.
       - USE_SMBCLIENT=${WSL_DISTRO_NAME}
