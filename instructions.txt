@@ -25,3 +25,13 @@ qemu-system-aarch64 \
     -device virtio-gpu-pci \
     -display gtk, gl=on \
     -serial mon:stdio
+
+# x86_64
+qemu-system-x86_64 \
+    -m 2048 \
+    -enable-kvm \
+    -kernel bzImage \
+    -append "root=/dev/sda rw console=ttyS0" \
+    -drive file=flutter-demo-image-qemux86-64.rootfs.ext4,format=raw \
+    -display sdl \
+    -serial mon:stdio
