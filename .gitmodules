@@ -10,3 +10,11 @@
 	path = sources/poky
 	url = https://git.yoctoproject.org/poky
 	branch = scarthgap
+[submodule "sources/meta-flutter"]
+	path = sources/meta-flutter
+	url = https://github.com/meta-flutter/meta-flutter.git
+	branch = scarthgap
+[submodule "sources/meta-clang"]
+	path = sources/meta-clang
+	url = https://github.com/kraj/meta-clang.git
+	branch = scarthgap
