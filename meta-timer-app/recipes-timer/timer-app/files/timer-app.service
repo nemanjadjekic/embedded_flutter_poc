@@ -5,14 +5,16 @@ Requires=weston.service
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/timer-app
+
+WorkingDirectory=/usr/share/timer-app
 
 Environment=XDG_RUNTIME_DIR=/run
 Environment=WAYLAND_DISPLAY=wayland-0
 
-ExecStart=/opt/timer-app/timer_app
+ExecStart=/usr/share/timer-app/timer_app
 
 Restart=always
+RestartSec=2
 
 [Install]
 WantedBy=multi-user.target
