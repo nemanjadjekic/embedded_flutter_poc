@@ -18,17 +18,21 @@ if [ -z "$bundle_dir" ]; then
 fi
 
 if command -v flutter-auto >/dev/null 2>&1; then
-    flutter-auto --bundle="$bundle_dir" && exit 0 || true
-    flutter-auto "$bundle_dir" && exit 0 || true
+    flutter-auto --bundle="$bundle_dir" --fullscreen && exit 0 || true
+    flutter-auto --bundle="$bundle_dir" -f && exit 0 || true
+    flutter-auto --fullscreen "$bundle_dir" && exit 0 || true
+    flutter-auto -f "$bundle_dir" && exit 0 || true
     cd "$bundle_dir"
-    exec flutter-auto
+    exec flutter-auto --fullscreen
 fi
 
 if command -v flutter-client >/dev/null 2>&1; then
+    flutter-client --bundle="$bundle_dir" --fullscreen && exit 0 || true
+    flutter-client --fullscreen "$bundle_dir" && exit 0 || true
     flutter-client --bundle="$bundle_dir" && exit 0 || true
     flutter-client "$bundle_dir" && exit 0 || true
     cd "$bundle_dir"
-    exec flutter-client
+    exec flutter-client --fullscreen
 fi
 
 echo "timer-app-launch: neither flutter-auto nor flutter-client is installed" >&2
