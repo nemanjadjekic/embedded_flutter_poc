@@ -30,6 +30,6 @@ jobs:
             -w /workspace \
             yocto-buildenv-image:ci \
             bash -lc "
-              source sources/poky/oe-init-build-env build &&
+              source sources/poky/oe-init-build-env /tmp/yocto-build &&
               bitbake-layers show-layers
             "
