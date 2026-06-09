@@ -1,0 +1,18 @@
+[Unit]
+Description=Timer Flutter Application
+After=weston.service
+Requires=weston.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/timer-app
+
+Environment=XDG_RUNTIME_DIR=/run
+Environment=WAYLAND_DISPLAY=wayland-0
+
+ExecStart=/opt/timer-app/timer_app
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
