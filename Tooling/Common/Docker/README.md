@@ -24,6 +24,16 @@ Create a reproducible build environment for Yocto projects with preconfigured se
   - Docker Engine (Linux): https://docs.docker.com/engine/install/
   - Docker + WSL2 (Windows): https://docs.docker.com/desktop/wsl/
 
+### Ubuntu 24.04 and higher as a host
+These versions require AppArmor namespace restrictions to be disabled. You can achieve permanent fix running following command:
+```bash
+sudo tee /etc/sysctl.d/60-apparmor-namespace.conf <<EOF
+kernel.apparmor_restrict_unprivileged_userns=0
+EOF
+
+sudo sysctl --system
+```
+
 ## Build the image
 From `Tooling/Common/Docker/`:
 
