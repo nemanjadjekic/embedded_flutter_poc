@@ -10,6 +10,10 @@ services:
     extra_hosts:
       - "yocto-dev:127.0.0.1"
     privileged: true
+    userns_mode: host
+    security_opt:
+      - apparmor:unconfined
+      - seccomp:unconfined
     environment: 
       - SSH_AUTH_SOCK=/ssh-agent
       - PARALLEL_MAKE=-j8
