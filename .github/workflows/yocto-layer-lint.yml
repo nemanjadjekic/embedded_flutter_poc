@@ -1,0 +1,35 @@
+name: Yocto Layer Lint
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  layer-lint:
+    name: Yocto layer lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Yocto development Docker image
+        run: |
+          docker build \
+            -f Tooling/Common/Docker/yocto-development.Dockerfile \
+            -t yocto-buildenv-image:ci .
+
+      - name: Run layer lint
+        run: |
+          docker run --rm \
+            -v "$PWD:/workspace" \
+            -w /workspace \
+            yocto-buildenv-image:ci \
+            bash -lc "
+              source sources/poky/oe-init-build-env /tmp/yocto-build &&
+              bitbake-layers show-layers
+            "
