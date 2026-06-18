@@ -111,5 +111,11 @@ downloads/
 sstate-cache/
 tmp/
 
+# Yocto layers - cloned separately via setup.sh
+poky/
+meta-openembedded/
+meta-raspberrypi/
+
 # Docker local overrides
 docker-compose.override.yml
+
